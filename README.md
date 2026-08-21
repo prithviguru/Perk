@@ -57,8 +57,14 @@ photographing plants — leave it running on your computer and open
 file input rather than a live camera stream, so plain HTTP over your own network
 is enough; no certificate setup.
 
-> Keep your API key in the environment or an untracked `.env` — this repository
-> is public, and `.env` is gitignored for that reason.
+The `export` line only lasts for that terminal window. To set the key once and
+forget it, append it to your shell profile instead:
+
+```bash
+echo 'export ANTHROPIC_API_KEY=sk-ant-...' >> ~/.zshrc && source ~/.zshrc
+```
+
+> Never paste the key into a file inside this repository — it is public.
 
 To see the full droop range without waiting days for a real plant:
 
