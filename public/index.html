@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Perk — water them before they wilt</title>
+    <meta name="theme-color" content="#10241a" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1><span aria-hidden="true">🌿</span> Perk</h1>
+      <p class="tagline">Water them before they wilt.</p>
+    </header>
+
+    <main>
+      <section class="add-card">
+        <form id="add-form">
+          <label class="photo-drop" for="photo">
+            <input
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              capture="environment"
+              required
+            />
+            <img id="preview" alt="" hidden />
+            <span class="photo-prompt">
+              <strong>Photograph a plant</strong>
+              <small>Claude will work out what it is</small>
+            </span>
+          </label>
+
+          <div class="add-row">
+            <input
+              id="nickname"
+              name="nickname"
+              type="text"
+              maxlength="60"
+              placeholder="Nickname (optional)"
+              autocomplete="off"
+            />
+            <button type="submit" id="add-button">Identify</button>
+          </div>
+          <p class="form-error" id="add-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <p class="empty" id="empty" hidden>No plants yet. Add your first one above.</p>
+      <div class="grid" id="grid"></div>
+    </main>
+
+    <dialog id="detail"></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
