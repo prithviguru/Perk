@@ -42,11 +42,23 @@ sources for all four are in `design/` (see `design/README.md`).
 ## Running it
 
 ```bash
+git clone https://github.com/prithviguru/Perk.git
+cd Perk
 npm install
 export ANTHROPIC_API_KEY=sk-ant-...   # needed for plant identification
 npm run build
 npm start                             # http://localhost:3000
 ```
+
+Needs Node 20 or newer. To use it on a phone — which is the point, since you're
+photographing plants — leave it running on your computer and open
+`http://<your-computer-ip>:3000` from the phone on the same network
+(`ipconfig getifaddr en0` on macOS prints the address). The camera button uses a
+file input rather than a live camera stream, so plain HTTP over your own network
+is enough; no certificate setup.
+
+> Keep your API key in the environment or an untracked `.env` — this repository
+> is public, and `.env` is gitignored for that reason.
 
 To see the full droop range without waiting days for a real plant:
 
@@ -89,3 +101,10 @@ per plant, which is what actually sets the droop rate.
 Plants live in `data/plants.json` and photos in `data/photos/`, both gitignored.
 Writes are serialised and land atomically via rename. It's a single-user local
 app; swapping the store for a database means reimplementing `src/store.ts` only.
+
+## About this repository
+
+This repository began life as **Showtime**, a TV and movie tracker. That app is
+deprecated and none of it remains — the repository was repurposed and renamed,
+and Perk is now the only thing here. Commits before the initial Perk commit are
+the leftover history of the old project.
