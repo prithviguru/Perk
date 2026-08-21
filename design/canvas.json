@@ -1,0 +1,19 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html",         "title": "A · Noir",         "x": 0,    "y": 0,    "w": 1240, "h": 980 },
+    { "file": "Conservatory.dc.html", "title": "B · Conservatory", "x": 1400, "y": 0,    "w": 1240, "h": 980 },
+    { "file": "Atelier.dc.html",      "title": "C · Atelier",      "x": 0,    "y": 1320, "w": 1240, "h": 980 },
+    { "file": "Terracotta.dc.html",   "title": "D · Terracotta",   "x": 1400, "y": 1320, "w": 1240, "h": 980 }
+  ],
+  "annotations": [
+    { "id": "note-a", "x": 0,    "y": -210, "w": 560,
+      "text": "A · NOIR — luxe as drama.\nNear-black vitrines light the foliage like objects in a case, and champagne is the only bright thing on the page, so Water is unmissable.\nTradeoff: a dark room every time you check a plant, and pale foliage loses contrast against it." },
+    { "id": "note-b", "x": 1400, "y": -210, "w": 560,
+      "text": "B · CONSERVATORY — luxe as heritage.\nA Victorian glasshouse plate: cream stock, brass hairlines, Cormorant. The most botanical of the four, and the warmest to live with.\nTradeoff: ornament dates faster than the others, and the double rules get busy past a dozen plants." },
+    { "id": "note-c", "x": 0,    "y": 1110, "w": 560,
+      "text": "C · ATELIER — luxe as restraint.\nNo cards at all: plants sit directly on the page, vitality is a number and a hairline. Scales to a large collection better than any other option here.\nTradeoff: the coolest and least affectionate of the four, and status reads slower without colour carrying it." },
+    { "id": "note-d", "x": 1400, "y": 1110, "w": 560,
+      "text": "D · TERRACOTTA — luxe as warmth.\nClay and sand, oversized index numerals, soft layered shadows. Closest in spirit to the plants themselves.\nTradeoff: the terracotta pots fight the clay palette, and it reads friendly rather than austere if you wanted austere." }
+  ],
+  "launch": { "view": "canvas" }
+}

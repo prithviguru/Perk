@@ -1,37 +1,60 @@
+/**
+ * Conservatory — a Victorian glasshouse plate.
+ * Cream stock, brass hairlines, Cormorant Garamond over Karla. Dark mode is the
+ * same room at night: deep glasshouse green with the brass warmed up to hold
+ * contrast, rather than a separate design.
+ */
+
 :root {
-  --bg: #f4f7f2;
-  --surface: #ffffff;
-  --surface-sunk: #eef2ec;
-  --ink: #17251c;
-  --ink-soft: #5b6b60;
-  --line: #dce4da;
-  --accent: #2f7d51;
-  --accent-soft: #e3f1e7;
-  --water: #3f8fd0;
-  --warn: #b8791f;
-  --alarm: #b4442f;
-  --pot: #c1714b;
-  --pot-rim: #a95f3d;
-  --radius: 16px;
-  --shadow: 0 1px 2px rgba(16, 36, 26, 0.06), 0 8px 24px rgba(16, 36, 26, 0.07);
+  --bg: #faf6ec;
+  --surface: #fffdf6;
+  --stage-top: #fbf7ea;
+  --stage-bottom: #f4eeda;
+  --ink: #1c3a2a;
+  --ink-soft: #7d7358;
+  --line: #ddd2b4;
+  --line-soft: #e6dcc2;
+  --brass: #a8843c;
+  --brass-ink: #8a6a2e;
+  --brass-wash: #f3ecd8;
+
+  --thriving: #3d7a4e;
+  --thirsty: #9a7420;
+  --drooping: #b0552f;
+  --wilting: #a83d22;
+  --water: #2f6f8f;
+
+  --pot: #b08054;
+  --pot-rim: #96683f;
+
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: Karla, ui-sans-serif, system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(45, 36, 18, 0.05), 0 10px 28px rgba(45, 36, 18, 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1712;
-    --surface: #16211b;
-    --surface-sunk: #101a14;
-    --ink: #e8f0e9;
-    --ink-soft: #93a598;
-    --line: #24352a;
-    --accent: #5cc084;
-    --accent-soft: #1b3226;
-    --water: #6fb6ec;
-    --warn: #e0a94b;
-    --alarm: #e87359;
-    --pot: #a4603f;
-    --pot-rim: #8b4f33;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --bg: #10201a;
+    --surface: #16291f;
+    --stage-top: #14251d;
+    --stage-bottom: #1a3025;
+    --ink: #ede6d4;
+    --ink-soft: #9aa892;
+    --line: #2c4436;
+    --line-soft: #24382c;
+    --brass: #c9a44f;
+    --brass-ink: #d8b664;
+    --brass-wash: #1c3226;
+
+    --thriving: #7fb98a;
+    --thirsty: #cfae5e;
+    --drooping: #d08a63;
+    --wilting: #d4694f;
+    --water: #6fa8c8;
+
+    --pot: #8a6244;
+    --pot-rim: #6f4c33;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -43,31 +66,59 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 400 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
 main {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 20px 64px;
+  padding: 0 40px 80px;
 }
 
+/* ---------- Masthead ---------- */
+
 .topbar {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 32px 20px 20px;
+  padding: 56px 40px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .topbar h1 {
   margin: 0;
-  font-size: 30px;
-  letter-spacing: -0.02em;
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.topbar h1 span {
+  display: none; /* the wordmark carries it; no emoji in this direction */
 }
 
 .tagline {
-  margin: 4px 0 0;
-  color: var(--ink-soft);
+  margin: 6px 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--brass-ink);
+}
+
+/* The double rule under the masthead is the signature of this direction. */
+.topbar::after {
+  content: none;
+}
+
+main > .rule {
+  border: 0;
+  border-bottom: 3px double var(--brass);
+  margin: 0 0 34px;
 }
 
 /* ---------- Add form ---------- */
@@ -75,29 +126,29 @@ main {
 .add-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 34px;
   box-shadow: var(--shadow);
-  padding: 16px;
-  margin-bottom: 28px;
 }
 
 .photo-drop {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 168px;
-  border: 2px dashed var(--line);
-  border-radius: 12px;
-  background: var(--surface-sunk);
+  min-height: 172px;
+  border: 1px solid var(--line);
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+  background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
   cursor: pointer;
   overflow: hidden;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: outline-color 0.15s ease, border-color 0.15s ease;
 }
 
 .photo-drop:hover,
 .photo-drop:focus-within {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--brass);
+  outline-color: var(--brass);
 }
 
 .photo-drop input[type="file"] {
@@ -109,137 +160,156 @@ main {
 
 .photo-drop img {
   width: 100%;
-  height: 260px;
+  height: 268px;
   object-fit: cover;
 }
 
 .photo-prompt {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   text-align: center;
   pointer-events: none;
 }
 
+.photo-prompt strong {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
 .photo-prompt small {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
   color: var(--ink-soft);
 }
 
 .add-row {
   display: flex;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 input[type="text"],
 input[type="number"] {
   flex: 1;
   min-width: 0;
-  padding: 11px 13px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--ink);
-  font: inherit;
+  font: 400 15px var(--sans);
+}
+
+input::placeholder {
+  color: var(--ink-soft);
 }
 
 input:focus-visible,
-button:focus-visible,
-.photo-drop:focus-within {
-  outline: 2px solid var(--accent);
+button:focus-visible {
+  outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
 
+/* ---------- Buttons: brass rules, never fills ---------- */
+
 button {
-  padding: 11px 18px;
-  border: 0;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
+  padding: 13px 26px;
+  border: 1px solid var(--brass);
+  background: transparent;
+  color: var(--brass-ink);
+  font: 700 10px var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: filter 0.15s ease, transform 0.08s ease;
+  transition: background 0.16s ease, color 0.16s ease;
 }
 
 button:hover:not(:disabled) {
-  filter: brightness(1.08);
-}
-
-button:active:not(:disabled) {
-  transform: translateY(1px);
+  background: var(--brass-wash);
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: progress;
 }
 
 button.ghost {
-  background: transparent;
+  border-color: var(--line);
   color: var(--ink-soft);
-  border: 1px solid var(--line);
+}
+
+button.ghost:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--ink-soft);
 }
 
 button.danger {
+  border-color: var(--line);
+  color: var(--wilting);
+}
+
+button.danger:hover:not(:disabled) {
   background: transparent;
-  color: var(--alarm);
-  border: 1px solid var(--line);
+  border-color: var(--wilting);
 }
 
 .form-error {
-  margin: 10px 0 0;
-  color: var(--alarm);
-  font-size: 14px;
+  margin: 12px 0 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-style: italic;
+  color: var(--wilting);
 }
 
 .empty {
   text-align: center;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-style: italic;
   color: var(--ink-soft);
-  padding: 48px 0;
+  padding: 64px 0;
 }
 
-/* ---------- Plant grid ---------- */
+/* ---------- Plant plates ---------- */
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 26px;
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
 .stage {
   position: relative;
-  background:
-    radial-gradient(120% 90% at 50% 118%, var(--accent-soft) 0%, transparent 62%),
-    var(--surface-sunk);
-  cursor: pointer;
-  border: 0;
-  padding: 0;
-  border-radius: 0;
   width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
+  cursor: pointer;
 }
 
 .stage:hover {
-  filter: none;
+  background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
 }
 
 .plant-svg {
   display: block;
   width: 100%;
-  height: 210px;
+  height: 218px;
 }
 
-/* The whole droop animation: leaves ease into their new angle when vitality
-   changes, staggered slightly so the plant lifts rather than snapping. */
+/* The droop itself: leaves ease into their new angle when vitality changes,
+   staggered so the plant lifts rather than snapping. */
 .leaf {
   transition: transform 1100ms cubic-bezier(0.22, 1.2, 0.36, 1) var(--leaf-delay, 0ms);
 }
@@ -258,9 +328,9 @@ button.danger {
 }
 
 .card-body {
-  padding: 12px 14px 14px;
   display: grid;
-  gap: 8px;
+  gap: 12px;
+  padding: 20px 22px 24px;
   min-width: 0;
 }
 
@@ -268,14 +338,16 @@ button.danger {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 .card-title h3 {
   margin: 0;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-  /* One line always, so every card in the grid is the same height.
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  /* One line always, so every plate in the grid is the same height.
      min-width:0 lets the flex item shrink far enough to actually ellipsize. */
   min-width: 0;
   white-space: nowrap;
@@ -283,71 +355,63 @@ button.danger {
   text-overflow: ellipsis;
 }
 
-.card-title .status {
-  flex: none;
-  white-space: nowrap;
-}
-
 .species {
   margin: 0;
-  font-size: 13px;
+  font-family: var(--serif);
+  font-size: 15px;
   font-style: italic;
   color: var(--ink-soft);
 }
 
 .status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.status::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
+  flex: none;
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .status-thriving,
 .status-content {
-  color: var(--accent);
+  color: var(--thriving);
 }
 .status-thirsty {
-  color: var(--warn);
+  color: var(--thirsty);
 }
-.status-drooping,
+.status-drooping {
+  color: var(--drooping);
+}
 .status-wilting {
-  color: var(--alarm);
+  color: var(--wilting);
 }
 
+/* Vitality reads as an engraved rule, not a progress bar. */
 .meter {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--surface-sunk);
-  overflow: hidden;
+  height: 1px;
+  background: var(--line);
+  margin: 2px 0;
 }
 
 .meter i {
   display: block;
-  height: 100%;
-  border-radius: 3px;
+  height: 1px;
   background: currentColor;
   transition: width 900ms ease;
 }
 
 .due {
-  font-size: 13px;
+  margin: 0;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 
 .water-button {
-  width: 100%;
-  background: var(--water);
   position: relative;
   overflow: hidden;
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
 }
 
 /* ---------- Watering splash ---------- */
@@ -360,7 +424,7 @@ button.danger {
 
 .splash i {
   position: absolute;
-  top: 18%;
+  top: 16%;
   left: calc(28% + var(--i) * 11%);
   width: 7px;
   height: 10px;
@@ -378,11 +442,11 @@ button.danger {
     transform: translateY(-24px) rotate(45deg) scale(0.6);
   }
   25% {
-    opacity: 0.95;
+    opacity: 0.9;
   }
   100% {
     opacity: 0;
-    transform: translateY(112px) rotate(45deg) scale(1);
+    transform: translateY(118px) rotate(45deg) scale(1);
   }
 }
 
@@ -392,112 +456,132 @@ button.danger {
   }
 }
 
-/* ---------- Detail dialog ---------- */
+/* ---------- Detail plate ---------- */
 
 dialog {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--brass);
+  outline: 1px solid var(--line);
+  outline-offset: 5px;
   background: var(--surface);
   color: var(--ink);
   padding: 0;
-  width: min(560px, calc(100vw - 32px));
+  width: min(580px, calc(100vw - 44px));
   box-shadow: var(--shadow);
 }
 
 dialog::backdrop {
-  background: rgba(8, 18, 12, 0.55);
+  background: rgba(28, 44, 30, 0.5);
   backdrop-filter: blur(2px);
 }
 
 .detail {
-  padding: 20px;
+  padding: 26px;
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .detail header {
   display: flex;
-  gap: 14px;
+  gap: 18px;
   align-items: flex-start;
+  padding-bottom: 16px;
+  border-bottom: 3px double var(--brass);
 }
 
 .detail header img {
-  width: 84px;
-  height: 84px;
-  border-radius: 12px;
+  width: 92px;
+  height: 92px;
   object-fit: cover;
   border: 1px solid var(--line);
+  outline: 1px solid var(--line);
+  outline-offset: 3px;
 }
 
 .detail h2 {
   margin: 0 0 2px;
-  font-size: 21px;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.05;
 }
 
+/* Each fact carries its own rule rather than showing a shared background
+   through the gaps — an odd number of facts would leave a filled empty cell. */
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .fact {
-  background: var(--surface-sunk);
-  border-radius: 10px;
-  padding: 9px 11px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+
+@media (max-width: 420px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .fact dt {
   margin: 0;
-  font-size: 11px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-soft);
+  color: var(--brass-ink);
 }
 
 .fact dd {
-  margin: 2px 0 0;
-  font-weight: 600;
-  font-size: 14px;
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.25;
 }
 
 .care {
   margin: 0;
-  padding: 12px 14px;
-  background: var(--accent-soft);
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 16px 18px;
+  background: var(--brass-wash);
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.5;
 }
 
 .scrub {
   display: grid;
-  gap: 6px;
-  padding: 12px 14px;
+  gap: 8px;
+  padding: 16px 18px;
   border: 1px solid var(--line);
-  border-radius: 10px;
 }
 
 .scrub label {
-  font-size: 13px;
-  color: var(--ink-soft);
   display: flex;
   justify-content: space-between;
   gap: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-ink);
 }
 
 .scrub input[type="range"] {
   width: 100%;
-  accent-color: var(--accent);
+  accent-color: var(--brass);
 }
 
 .scrub .plant-svg {
-  height: 168px;
+  height: 172px;
 }
 
 .log {
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: 148px;
+  max-height: 152px;
   overflow-y: auto;
   font-size: 14px;
 }
@@ -505,9 +589,9 @@ dialog::backdrop {
 .log li {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .log li:last-child {
@@ -515,26 +599,31 @@ dialog::backdrop {
 }
 
 .log time {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
   color: var(--ink-soft);
 }
 
 .detail-actions {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .detail-actions button {
   flex: 1;
-  min-width: 110px;
+  min-width: 116px;
+  padding: 12px 8px;
 }
 
 .section-label {
-  font-size: 11px;
+  margin: 0 0 -10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-soft);
-  margin: 0 0 -8px;
+  color: var(--brass-ink);
 }
 
 /* ---------- Toast ---------- */
@@ -542,14 +631,15 @@ dialog::backdrop {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 28px;
   transform: translateX(-50%);
   background: var(--ink);
   color: var(--bg);
-  padding: 11px 18px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 13px 24px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   box-shadow: var(--shadow);
   z-index: 10;
 }
@@ -559,15 +649,15 @@ dialog::backdrop {
 .identifying {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
 
 .identifying::after {
   content: "";
-  width: 13px;
-  height: 13px;
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  border-top-color: #fff;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--line);
+  border-top-color: var(--brass);
   border-radius: 50%;
   animation: spin 700ms linear infinite;
 }
@@ -575,5 +665,22 @@ dialog::backdrop {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  main,
+  .topbar {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .topbar {
+    padding-top: 36px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .topbar h1 {
+    font-size: 44px;
   }
 }

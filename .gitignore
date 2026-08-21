@@ -3,3 +3,7 @@ dist/
 data/
 .env
 *.log
+
+# Seeded design canvas — 2.4MB of editor payload, rebuilt by seed-canvas.mjs
+perk-visual-directions.html
+design/plants.json

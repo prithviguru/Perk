@@ -11,6 +11,7 @@ const addButton = document.getElementById("add-button");
 const addError = document.getElementById("add-error");
 const detail = document.getElementById("detail");
 const toast = document.getElementById("toast");
+const summary = document.getElementById("summary");
 
 /** Plants are held in memory and re-rendered on a tick so droop advances live. */
 let plants = [];
@@ -101,6 +102,7 @@ function render() {
   empty.hidden = plants.length > 0;
 
   const now = Date.now();
+  renderSummary(now);
   for (const plant of plants) {
     const state = stateOf(plant, now);
     let card = grid.querySelector(`[data-plant-id="${plant.id}"]`);
@@ -155,6 +157,20 @@ function render() {
   for (const card of grid.querySelectorAll("[data-plant-id]")) {
     if (!plants.some((p) => p.id === card.dataset.plantId)) card.remove();
   }
+}
+
+/** The one line under the masthead: how many plants want water right now. */
+function renderSummary(now) {
+  if (!plants.length) {
+    summary.textContent = "";
+    return;
+  }
+  const due = plants.filter((p) => stateOf(p, now).overdue).length;
+  const count = ["None", "One", "Two", "Three", "Four", "Five", "Six"][due] ?? String(due);
+  summary.textContent =
+    due === 0
+      ? "Everything is watered"
+      : `${count} need${due === 1 ? "s" : ""} water today`;
 }
 
 grid.addEventListener("click", (event) => {

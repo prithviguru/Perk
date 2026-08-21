@@ -29,6 +29,16 @@ watering day ends up fully wilted.
 `public/thirst.js` is the whole model; `public/plant.js` turns a vitality value
 into an SVG.
 
+## Look
+
+Conservatory: a Victorian glasshouse plate — cream stock, brass hairlines,
+Cormorant Garamond over Karla, and vitality drawn as an engraved rule rather
+than a progress bar. Dark mode is the same room at night: deep glasshouse green
+with the brass warmed up to hold contrast.
+
+It was picked from four directions drawn against the same six plants; the
+sources for all four are in `design/` (see `design/README.md`).
+
 ## Running it
 
 ```bash

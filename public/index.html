@@ -4,20 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Perk — water them before they wilt</title>
-    <meta name="theme-color" content="#10241a" />
+    <meta name="theme-color" content="#faf6ec" />
+    <meta name="theme-color" content="#10201a" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Karla:wght@400;700&display=swap"
+    />
     <link rel="stylesheet" href="/styles.css" />
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23faf6ec'/><text x='32' y='47' font-family='Georgia,serif' font-size='46' fill='%23a8843c' text-anchor='middle'>P</text></svg>"
     />
   </head>
   <body>
     <header class="topbar">
-      <h1><span aria-hidden="true">🌿</span> Perk</h1>
-      <p class="tagline">Water them before they wilt.</p>
+      <div>
+        <h1>Perk</h1>
+        <p class="tagline">Water them before they wilt</p>
+      </div>
+      <p class="summary" id="summary"></p>
     </header>
 
     <main>
+      <hr class="rule" />
+
       <section class="add-card">
         <form id="add-form">
           <label class="photo-drop" for="photo">
